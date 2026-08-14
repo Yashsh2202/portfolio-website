@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Hotel Webpage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 3D Custom CSS */
+        body {
+            perspective: 1000px;
+        }
+
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+
+        /* 3D Floating Animation */
+        @keyframes float-3d {
+            0% { transform: translateZ(0px) translateY(0px) rotateX(10deg) rotateY(10deg); }
+            50% { transform: translateZ(50px) translateY(-20px) rotateX(-5deg) rotateY(-10deg); }
+            100% { transform: translateZ(0px) translateY(0px) rotateX(10deg) rotateY(10deg); }
+        }
+
+        .floating-3d {
+            animation: float-3d 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        .translate-z-50 {
+            transform: translateZ(50px);
+        }
+
+        /* 3D Flip Card */
+        .flip-card {
+            perspective: 1000px;
+            background-color: transparent;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Safari */
+            backface-visibility: hidden;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* 3D Hover effect */
+        .hover-3d-tilt {
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .hover-3d-tilt:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg) translateZ(20px);
+            box-shadow: -15px 20px 30px rgba(0,0,0,0.3);
+        }
+
+        /* 3D Text Effect */
+        .text-3d {
+            text-shadow: 1px 1px 0 #ccc,
+                         2px 2px 0 #c9c9c9,
+                         3px 3px 0 #bbb,
+                         4px 4px 0 #b9b9b9,
+                         5px 5px 0 #aaa,
+                         6px 6px 1px rgba(0,0,0,0.1),
+                         0 0 5px rgba(0,0,0,0.1),
+                         1px 1px 3px rgba(0,0,0,0.3),
+                         3px 3px 5px rgba(0,0,0,0.2),
+                         5px 5px 10px rgba(0,0,0,0.25),
+                         10px 10px 10px rgba(0,0,0,0.2),
+                         20px 20px 20px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg fixed w-full z-50 transform-style-3d hover-3d-tilt">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <span class="font-bold text-2xl text-blue-600 tracking-wider" style="transform: translateZ(10px);">Luxe Hotel 3D</span>
+                </div>
+                <div class="flex items-center space-x-6 text-lg font-medium">
+                    <a href="#home" class="hover:text-blue-500 transition duration-300" style="transform: translateZ(5px);">Home</a>
+                    <a href="#rooms" class="hover:text-blue-500 transition duration-300" style="transform: translateZ(5px);">Rooms</a>
+                    <a href="#amenities" class="hover:text-blue-500 transition duration-300" style="transform: translateZ(5px);">Amenities</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-12 md:pt-32 md:pb-24 flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 perspective-1000">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0 transform-style-3d z-10">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-blue-900 mb-6 text-3d">Experience Luxury in 3D</h1>
+                <p class="text-xl text-gray-700 mb-8" style="transform: translateZ(20px);">Step into a world of comfort and elegance. Unwind in our premium rooms and enjoy top-tier amenities.</p>
+                <button class="px-8 py-4 bg-blue-600 text-white rounded-full font-bold shadow-xl hover:bg-blue-700 transition transform hover:-translate-y-2 hover:shadow-2xl" style="transform: translateZ(30px);">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="md:w-1/2 flex justify-center perspective-1000">
+                <div class="floating-3d relative w-80 h-80 md:w-96 md:h-96 rounded-2xl bg-white shadow-2xl p-4 border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hotel Pool" class="w-full h-full object-cover rounded-xl shadow-inner transform translate-z-50">
+                    <!-- 3D badge -->
+                    <div class="absolute -bottom-6 -right-6 bg-yellow-400 text-yellow-900 font-bold p-4 rounded-full shadow-2xl" style="transform: translateZ(80px) rotateX(15deg) rotateY(-15deg);">
+                        5 Stars!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section (Flip Cards) -->
+    <section id="rooms" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 text-3d text-gray-800">Our Premium Rooms</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+                <!-- Card 1 -->
+                <div class="flip-card h-96">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-blue-100 flex flex-col justify-center items-center">
+                            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Deluxe Room" class="w-full h-2/3 object-cover rounded-t-lg">
+                            <div class="h-1/3 flex items-center justify-center bg-white w-full rounded-b-lg">
+                                <h3 class="text-2xl font-bold text-blue-900">Deluxe Room</h3>
+                            </div>
+                        </div>
+                        <div class="flip-card-back bg-blue-600 text-white p-8 flex flex-col justify-center items-center rounded-lg">
+                            <h3 class="text-3xl font-bold mb-4" style="transform: translateZ(40px);">Deluxe Room</h3>
+                            <p class="mb-6" style="transform: translateZ(30px);">A spacious room with city views, king-size bed, and premium amenities.</p>
+                            <span class="text-2xl font-bold bg-white text-blue-600 px-4 py-2 rounded" style="transform: translateZ(50px);">$250 / night</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card h-96">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-blue-100 flex flex-col justify-center items-center">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Executive Suite" class="w-full h-2/3 object-cover rounded-t-lg">
+                            <div class="h-1/3 flex items-center justify-center bg-white w-full rounded-b-lg">
+                                <h3 class="text-2xl font-bold text-blue-900">Executive Suite</h3>
+                            </div>
+                        </div>
+                        <div class="flip-card-back bg-indigo-600 text-white p-8 flex flex-col justify-center items-center rounded-lg">
+                            <h3 class="text-3xl font-bold mb-4" style="transform: translateZ(40px);">Executive Suite</h3>
+                            <p class="mb-6" style="transform: translateZ(30px);">Luxury suite with living area, ocean views, and exclusive lounge access.</p>
+                            <span class="text-2xl font-bold bg-white text-indigo-600 px-4 py-2 rounded" style="transform: translateZ(50px);">$450 / night</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card h-96">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-blue-100 flex flex-col justify-center items-center">
+                            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Presidential Suite" class="w-full h-2/3 object-cover rounded-t-lg">
+                            <div class="h-1/3 flex items-center justify-center bg-white w-full rounded-b-lg">
+                                <h3 class="text-2xl font-bold text-blue-900">Presidential Suite</h3>
+                            </div>
+                        </div>
+                        <div class="flip-card-back bg-purple-600 text-white p-8 flex flex-col justify-center items-center rounded-lg">
+                            <h3 class="text-3xl font-bold mb-4" style="transform: translateZ(40px);">Presidential Suite</h3>
+                            <p class="mb-6" style="transform: translateZ(30px);">The ultimate luxury experience with panoramic views, private butler, and jacuzzi.</p>
+                            <span class="text-2xl font-bold bg-white text-purple-600 px-4 py-2 rounded" style="transform: translateZ(50px);">$950 / night</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="py-20 bg-gray-100 perspective-1000">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 text-3d text-gray-800">Premium Amenities</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-3d-tilt flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4" style="transform: translateZ(30px);">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="transform: translateZ(20px);">Fast Wi-Fi</h3>
+                    <p class="text-gray-600" style="transform: translateZ(10px);">High-speed internet access in all areas.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-3d-tilt flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4" style="transform: translateZ(30px);">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="transform: translateZ(20px);">Spa & Massage</h3>
+                    <p class="text-gray-600" style="transform: translateZ(10px);">Relax and rejuvenate with our expert therapists.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-3d-tilt flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4" style="transform: translateZ(30px);">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="transform: translateZ(20px);">Fitness Center</h3>
+                    <p class="text-gray-600" style="transform: translateZ(10px);">State-of-the-art equipment available 24/7.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-3d-tilt flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4" style="transform: translateZ(30px);">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="transform: translateZ(20px);">Infinity Pool</h3>
+                    <p class="text-gray-600" style="transform: translateZ(10px);">Breathtaking views from our rooftop pool.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 transform-style-3d hover-3d-tilt">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center" style="transform: translateZ(10px);">
+            <div class="text-2xl font-bold mb-4 md:mb-0 text-3d text-white">
+                Luxe Hotel 3D
+            </div>
+            <div class="text-gray-400">
+                &copy; 2023 Luxe Hotel. All rights reserved.
+            </div>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white transition" style="transform: translateZ(5px);">Facebook</a>
+                <a href="#" class="hover:text-white transition" style="transform: translateZ(5px);">Twitter</a>
+                <a href="#" class="hover:text-white transition" style="transform: translateZ(5px);">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
