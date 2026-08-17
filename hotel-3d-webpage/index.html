@@ -1,262 +1,735 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D Hotel Webpage</title>
+    <title>3D Event Booking & Discovery</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0b0c10',
+                        charcoal: '#1f2833',
+                        neonViolet: '#bc00dd',
+                        cyan: '#45f3ff',
+                        amber: '#ffb347',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Vanilla-tilt.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* 3D Custom CSS */
         body {
-            perspective: 1000px;
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
         }
 
-        .perspective-1000 {
-            perspective: 1000px;
+        .gradient-text {
+            background: linear-gradient(to right, #45f3ff, #bc00dd, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .transform-style-3d {
-            transform-style: preserve-3d;
+        .glass {
+            background: rgba(31, 40, 51, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* 3D Floating Animation */
-        @keyframes float-3d {
-            0% { transform: translateZ(0px) translateY(0px) rotateX(10deg) rotateY(10deg); }
-            50% { transform: translateZ(50px) translateY(-20px) rotateX(-5deg) rotateY(-10deg); }
-            100% { transform: translateZ(0px) translateY(0px) rotateX(10deg) rotateY(10deg); }
-        }
-
-        .floating-3d {
-            animation: float-3d 6s ease-in-out infinite;
-            transform-style: preserve-3d;
-        }
-
-        .translate-z-50 {
-            transform: translateZ(50px);
-        }
-
-        /* 3D Flip Card */
-        .flip-card {
-            perspective: 1000px;
-            background-color: transparent;
-        }
-
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.8s;
-            transform-style: preserve-3d;
-        }
-
-        .flip-card:hover .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-
-        .flip-card-front, .flip-card-back {
+        #canvas-container {
             position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
-            -webkit-backface-visibility: hidden; /* Safari */
-            backface-visibility: hidden;
-            border-radius: 0.5rem;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: -1;
         }
 
-        .flip-card-back {
-            transform: rotateY(180deg);
+        .hero-video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0;
+            transition: opacity 0.5s ease;
         }
 
-        /* 3D Hover effect */
-        .hover-3d-tilt {
-            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        .video-active .hero-video-overlay {
+            opacity: 0.4;
+        }
+
+        /* 3D Button */
+        .btn-3d {
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(69, 243, 255, 0.4);
+        }
+        .btn-3d:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(69, 243, 255, 0.6);
+        }
+
+        .btn-wa {
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+        .btn-wa:hover {
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Drawer / Modal */
+        #event-modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        #event-modal:not(.hidden) .modal-content {
+            transform: scale(1);
+        }
+
+        /* Carousel */
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1rem;
+            padding-bottom: 1rem;
+        }
+        .carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+        .carousel::-webkit-scrollbar-track {
+            background: #1f2833;
+            border-radius: 4px;
+        }
+        .carousel::-webkit-scrollbar-thumb {
+            background: #bc00dd;
+            border-radius: 4px;
+        }
+        .carousel-item {
+            flex: 0 0 80%;
+            max-width: 400px;
+            scroll-snap-align: center;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        @media (min-width: 768px) {
+            .carousel-item {
+                flex: 0 0 45%;
+            }
+        }
+        @media (min-width: 1024px) {
+            .carousel-item {
+                flex: 0 0 30%;
+            }
+        }
+
+        /* 3D Tier Selector */
+        .tier-card {
+            transition: transform 0.3s ease, border-color 0.3s ease;
             transform-style: preserve-3d;
         }
-
-        .hover-3d-tilt:hover {
-            transform: translateY(-10px) rotateX(5deg) rotateY(5deg) translateZ(20px);
-            box-shadow: -15px 20px 30px rgba(0,0,0,0.3);
+        .tier-card.selected {
+            border-color: #45f3ff;
+            transform: scale(1.05) translateZ(10px);
+            box-shadow: 0 10px 20px rgba(69, 243, 255, 0.3);
         }
 
-        /* 3D Text Effect */
-        .text-3d {
-            text-shadow: 1px 1px 0 #ccc,
-                         2px 2px 0 #c9c9c9,
-                         3px 3px 0 #bbb,
-                         4px 4px 0 #b9b9b9,
-                         5px 5px 0 #aaa,
-                         6px 6px 1px rgba(0,0,0,0.1),
-                         0 0 5px rgba(0,0,0,0.1),
-                         1px 1px 3px rgba(0,0,0,0.3),
-                         3px 3px 5px rgba(0,0,0,0.2),
-                         5px 5px 10px rgba(0,0,0,0.25),
-                         10px 10px 10px rgba(0,0,0,0.2),
-                         20px 20px 20px rgba(0,0,0,0.15);
+        /* Floating Widget Animation */
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 3s infinite;
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans overflow-x-hidden">
+<body class="bg-obsidian text-white relative">
 
-    <!-- Navbar -->
-    <nav class="bg-white shadow-lg fixed w-full z-50 transform-style-3d hover-3d-tilt">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center space-x-2">
-                    <span class="font-bold text-2xl text-blue-600 tracking-wider" style="transform: translateZ(10px);">Luxe Hotel 3D</span>
-                </div>
-                <div class="flex items-center space-x-6 text-lg font-medium">
-                    <a href="#home" class="hover:text-blue-500 transition duration-300" style="transform: translateZ(5px);">Home</a>
-                    <a href="#rooms" class="hover:text-blue-500 transition duration-300" style="transform: translateZ(5px);">Rooms</a>
-                    <a href="#amenities" class="hover:text-blue-500 transition duration-300" style="transform: translateZ(5px);">Amenities</a>
-                </div>
+    <!-- Sticky Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass py-4 px-6 flex justify-between items-center transition-all duration-300" id="navbar">
+        <div class="text-2xl font-extrabold tracking-tighter gradient-text cursor-pointer">
+            EVENT<span class="text-white">NEXUS</span>
+        </div>
+        <div class="hidden md:flex space-x-6 items-center">
+            <a href="#events" class="hover:text-cyan transition-colors">Concerts</a>
+            <a href="#events" class="hover:text-cyan transition-colors">Tech</a>
+            <a href="#events" class="hover:text-cyan transition-colors">Sports</a>
+            <div class="relative">
+                <input type="text" placeholder="Search tickets..." class="bg-charcoal text-sm rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-neonViolet text-white">
+                <i class="fas fa-search absolute right-3 top-2.5 text-gray-400 text-sm"></i>
             </div>
+        </div>
+        <div>
+            <a href="https://wa.me/1234567890" target="_blank" class="bg-[#25D366] text-white px-5 py-2 rounded-full font-semibold btn-3d btn-wa text-sm shadow-lg flex items-center space-x-2">
+                <i class="fab fa-whatsapp text-lg"></i>
+                <span class="hidden sm:inline">Book on WhatsApp</span>
+            </a>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="pt-24 pb-12 md:pt-32 md:pb-24 flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 perspective-1000">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
-            <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0 transform-style-3d z-10">
-                <h1 class="text-5xl md:text-7xl font-extrabold text-blue-900 mb-6 text-3d">Experience Luxury in 3D</h1>
-                <p class="text-xl text-gray-700 mb-8" style="transform: translateZ(20px);">Step into a world of comfort and elegance. Unwind in our premium rooms and enjoy top-tier amenities.</p>
-                <button class="px-8 py-4 bg-blue-600 text-white rounded-full font-bold shadow-xl hover:bg-blue-700 transition transform hover:-translate-y-2 hover:shadow-2xl" style="transform: translateZ(30px);">
-                    Book Now
+    <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div id="canvas-container"></div>
+        <!-- High energy background teaser video (placeholder) -->
+        <video autoplay loop muted class="hero-video-overlay" id="hero-video">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto" style="pointer-events: none;">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                Discover <span class="gradient-text">Hyper-Modern</span> Experiences
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Immerse yourself in the future of live events. Book tickets seamlessly, explore 3D seating, and connect instantly.
+            </p>
+            <div style="pointer-events: auto;" class="flex justify-center space-x-4">
+                <a href="#events" class="bg-gradient-to-r from-neonViolet to-cyan text-white px-8 py-3 rounded-full font-bold btn-3d text-lg">
+                    Explore Events
+                </a>
+                <button id="play-teaser-btn" class="bg-charcoal border border-cyan text-white px-8 py-3 rounded-full font-bold hover:bg-opacity-80 transition-all btn-3d text-lg">
+                    <i class="fas fa-play mr-2"></i> Play Teaser
                 </button>
             </div>
+        </div>
+    </section>
 
-            <div class="md:w-1/2 flex justify-center perspective-1000">
-                <div class="floating-3d relative w-80 h-80 md:w-96 md:h-96 rounded-2xl bg-white shadow-2xl p-4 border border-gray-100">
-                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hotel Pool" class="w-full h-full object-cover rounded-xl shadow-inner transform translate-z-50">
-                    <!-- 3D badge -->
-                    <div class="absolute -bottom-6 -right-6 bg-yellow-400 text-yellow-900 font-bold p-4 rounded-full shadow-2xl" style="transform: translateZ(80px) rotateX(15deg) rotateY(-15deg);">
-                        5 Stars!
+    <!-- Events Grid Section -->
+    <section id="events" class="py-24 px-6 max-w-7xl mx-auto relative z-10 bg-obsidian">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-extrabold mb-4">Upcoming <span class="gradient-text">Live Events</span></h2>
+            <p class="text-gray-400">Secure your spot at the most anticipated shows.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- Event Card 1 -->
+            <div class="bg-charcoal rounded-2xl overflow-hidden cursor-pointer event-card border border-gray-800" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.5" onclick="openModal('Neon Synthwave Night', 'Aug 24, 2024', 'The Cyber Arena', 150, 'The Midnight & Timecop1983', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                <div class="relative h-60">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Concert">
+                    <div class="absolute top-4 right-4 bg-neonViolet text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                        AUG 24
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="text-cyan text-sm font-semibold mb-2 tracking-wider">CONCERT</div>
+                    <h3 class="text-2xl font-bold mb-2">Neon Synthwave Night</h3>
+                    <p class="text-gray-400 text-sm mb-4">The Midnight & Timecop1983</p>
+                    <div class="flex justify-between items-center mt-4 border-t border-gray-700 pt-4">
+                        <div class="text-sm">
+                            <i class="fas fa-map-marker-alt text-amber mr-1"></i> The Cyber Arena
+                        </div>
+                        <div class="font-bold text-xl text-white">
+                            From $150
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 2 -->
+            <div class="bg-charcoal rounded-2xl overflow-hidden cursor-pointer event-card border border-gray-800" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.5" onclick="openModal('Tech Future Summit 2024', 'Sep 12, 2024', 'Innovation Center', 299, 'Top Tech Visionaries', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                <div class="relative h-60">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Tech Conference">
+                    <div class="absolute top-4 right-4 bg-amber text-obsidian text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                        SEP 12
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="text-amber text-sm font-semibold mb-2 tracking-wider">TECH CONFERENCE</div>
+                    <h3 class="text-2xl font-bold mb-2">Tech Future Summit 2024</h3>
+                    <p class="text-gray-400 text-sm mb-4">Top Tech Visionaries</p>
+                    <div class="flex justify-between items-center mt-4 border-t border-gray-700 pt-4">
+                        <div class="text-sm">
+                            <i class="fas fa-map-marker-alt text-cyan mr-1"></i> Innovation Center
+                        </div>
+                        <div class="font-bold text-xl text-white">
+                            From $299
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 3 -->
+            <div class="bg-charcoal rounded-2xl overflow-hidden cursor-pointer event-card border border-gray-800" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.5" onclick="openModal('Comedy Riot Live', 'Oct 05, 2024', 'Laugh Lounge', 80, 'Kevin Hart & Friends', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                <div class="relative h-60">
+                    <img src="https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Comedy">
+                    <div class="absolute top-4 right-4 bg-cyan text-obsidian text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                        OCT 05
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="text-neonViolet text-sm font-semibold mb-2 tracking-wider">COMEDY</div>
+                    <h3 class="text-2xl font-bold mb-2">Comedy Riot Live</h3>
+                    <p class="text-gray-400 text-sm mb-4">Kevin Hart & Friends</p>
+                    <div class="flex justify-between items-center mt-4 border-t border-gray-700 pt-4">
+                        <div class="text-sm">
+                            <i class="fas fa-map-marker-alt text-neonViolet mr-1"></i> Laugh Lounge
+                        </div>
+                        <div class="font-bold text-xl text-white">
+                            From $80
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Rooms Section (Flip Cards) -->
-    <section id="rooms" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-16 text-3d text-gray-800">Our Premium Rooms</h2>
+    <!-- Aftermovie Carousel Section -->
+    <section id="aftermovies" class="py-24 bg-[#14161f]">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-extrabold mb-10">Experience the <span class="gradient-text">Aftermovies</span></h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-
-                <!-- Card 1 -->
-                <div class="flip-card h-96">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-blue-100 flex flex-col justify-center items-center">
-                            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Deluxe Room" class="w-full h-2/3 object-cover rounded-t-lg">
-                            <div class="h-1/3 flex items-center justify-center bg-white w-full rounded-b-lg">
-                                <h3 class="text-2xl font-bold text-blue-900">Deluxe Room</h3>
-                            </div>
-                        </div>
-                        <div class="flip-card-back bg-blue-600 text-white p-8 flex flex-col justify-center items-center rounded-lg">
-                            <h3 class="text-3xl font-bold mb-4" style="transform: translateZ(40px);">Deluxe Room</h3>
-                            <p class="mb-6" style="transform: translateZ(30px);">A spacious room with city views, king-size bed, and premium amenities.</p>
-                            <span class="text-2xl font-bold bg-white text-blue-600 px-4 py-2 rounded" style="transform: translateZ(50px);">$250 / night</span>
+            <div class="carousel" id="video-carousel">
+                <!-- Video Item 1 -->
+                <div class="carousel-item" onclick="openVideoLightbox('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=800" alt="Aftermovie 1" class="w-full h-48 md:h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center hover:bg-opacity-20 transition">
+                        <div class="bg-white bg-opacity-20 rounded-full p-4 backdrop-blur-sm shadow-lg">
+                            <i class="fas fa-play text-white text-2xl ml-1"></i>
                         </div>
                     </div>
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black to-transparent pt-12">
+                        <h4 class="font-bold text-white text-lg">Electric Daisy 2023</h4>
+                    </div>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="flip-card h-96">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-blue-100 flex flex-col justify-center items-center">
-                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Executive Suite" class="w-full h-2/3 object-cover rounded-t-lg">
-                            <div class="h-1/3 flex items-center justify-center bg-white w-full rounded-b-lg">
-                                <h3 class="text-2xl font-bold text-blue-900">Executive Suite</h3>
-                            </div>
-                        </div>
-                        <div class="flip-card-back bg-indigo-600 text-white p-8 flex flex-col justify-center items-center rounded-lg">
-                            <h3 class="text-3xl font-bold mb-4" style="transform: translateZ(40px);">Executive Suite</h3>
-                            <p class="mb-6" style="transform: translateZ(30px);">Luxury suite with living area, ocean views, and exclusive lounge access.</p>
-                            <span class="text-2xl font-bold bg-white text-indigo-600 px-4 py-2 rounded" style="transform: translateZ(50px);">$450 / night</span>
+                <!-- Video Item 2 -->
+                <div class="carousel-item" onclick="openVideoLightbox('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <img src="https://images.unsplash.com/photo-1540039155733-d76e6c4849ec?auto=format&fit=crop&q=80&w=800" alt="Aftermovie 2" class="w-full h-48 md:h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center hover:bg-opacity-20 transition">
+                        <div class="bg-white bg-opacity-20 rounded-full p-4 backdrop-blur-sm shadow-lg">
+                            <i class="fas fa-play text-white text-2xl ml-1"></i>
                         </div>
                     </div>
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black to-transparent pt-12">
+                        <h4 class="font-bold text-white text-lg">Tomorrowland Vibes</h4>
+                    </div>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="flip-card h-96">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-blue-100 flex flex-col justify-center items-center">
-                            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Presidential Suite" class="w-full h-2/3 object-cover rounded-t-lg">
-                            <div class="h-1/3 flex items-center justify-center bg-white w-full rounded-b-lg">
-                                <h3 class="text-2xl font-bold text-blue-900">Presidential Suite</h3>
-                            </div>
-                        </div>
-                        <div class="flip-card-back bg-purple-600 text-white p-8 flex flex-col justify-center items-center rounded-lg">
-                            <h3 class="text-3xl font-bold mb-4" style="transform: translateZ(40px);">Presidential Suite</h3>
-                            <p class="mb-6" style="transform: translateZ(30px);">The ultimate luxury experience with panoramic views, private butler, and jacuzzi.</p>
-                            <span class="text-2xl font-bold bg-white text-purple-600 px-4 py-2 rounded" style="transform: translateZ(50px);">$950 / night</span>
+                <!-- Video Item 3 -->
+                <div class="carousel-item" onclick="openVideoLightbox('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&q=80&w=800" alt="Aftermovie 3" class="w-full h-48 md:h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center hover:bg-opacity-20 transition">
+                        <div class="bg-white bg-opacity-20 rounded-full p-4 backdrop-blur-sm shadow-lg">
+                            <i class="fas fa-play text-white text-2xl ml-1"></i>
                         </div>
                     </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Amenities Section -->
-    <section id="amenities" class="py-20 bg-gray-100 perspective-1000">
-        <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-16 text-3d text-gray-800">Premium Amenities</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-
-                <div class="bg-white p-8 rounded-xl shadow-lg hover-3d-tilt flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4" style="transform: translateZ(30px);">
-                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black to-transparent pt-12">
+                        <h4 class="font-bold text-white text-lg">Tech Innovators '23</h4>
                     </div>
-                    <h3 class="text-xl font-bold mb-2" style="transform: translateZ(20px);">Fast Wi-Fi</h3>
-                    <p class="text-gray-600" style="transform: translateZ(10px);">High-speed internet access in all areas.</p>
                 </div>
-
-                <div class="bg-white p-8 rounded-xl shadow-lg hover-3d-tilt flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4" style="transform: translateZ(30px);">
-                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2" style="transform: translateZ(20px);">Spa & Massage</h3>
-                    <p class="text-gray-600" style="transform: translateZ(10px);">Relax and rejuvenate with our expert therapists.</p>
-                </div>
-
-                <div class="bg-white p-8 rounded-xl shadow-lg hover-3d-tilt flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4" style="transform: translateZ(30px);">
-                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2" style="transform: translateZ(20px);">Fitness Center</h3>
-                    <p class="text-gray-600" style="transform: translateZ(10px);">State-of-the-art equipment available 24/7.</p>
-                </div>
-
-                <div class="bg-white p-8 rounded-xl shadow-lg hover-3d-tilt flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4" style="transform: translateZ(30px);">
-                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2" style="transform: translateZ(20px);">Infinity Pool</h3>
-                    <p class="text-gray-600" style="transform: translateZ(10px);">Breathtaking views from our rooftop pool.</p>
-                </div>
-
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-8 transform-style-3d hover-3d-tilt">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center" style="transform: translateZ(10px);">
-            <div class="text-2xl font-bold mb-4 md:mb-0 text-3d text-white">
-                Luxe Hotel 3D
+    <footer class="bg-obsidian border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <div>
+                <div class="text-2xl font-extrabold tracking-tighter gradient-text mb-4">
+                    EVENT<span class="text-white">NEXUS</span>
+                </div>
+                <p class="text-gray-400 text-sm">Hyper-modern event discovery and ticketing platform built for the future.</p>
             </div>
-            <div class="text-gray-400">
-                &copy; 2023 Luxe Hotel. All rights reserved.
+            <div>
+                <h4 class="font-bold mb-4 text-white">Platform Links</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-cyan transition-colors">Organizer Portal</a></li>
+                    <li><a href="#" class="hover:text-cyan transition-colors">Refund Policy</a></li>
+                    <li><a href="#" class="hover:text-cyan transition-colors">Terms of Service</a></li>
+                </ul>
             </div>
-            <div class="flex space-x-4 mt-4 md:mt-0">
-                <a href="#" class="hover:text-white transition" style="transform: translateZ(5px);">Facebook</a>
-                <a href="#" class="hover:text-white transition" style="transform: translateZ(5px);">Twitter</a>
-                <a href="#" class="hover:text-white transition" style="transform: translateZ(5px);">Instagram</a>
+            <div>
+                <h4 class="font-bold mb-4 text-white">Connect</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-twitter text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-discord text-xl"></i></a>
+                </div>
             </div>
+            <div>
+                <h4 class="font-bold mb-4 text-white">Newsletter</h4>
+                <div class="flex">
+                    <input type="email" placeholder="Email address" class="bg-charcoal text-sm rounded-l-lg py-2 px-4 focus:outline-none focus:ring-1 focus:ring-neonViolet w-full text-white">
+                    <button class="bg-gradient-to-r from-neonViolet to-cyan px-4 rounded-r-lg font-bold text-sm text-white hover:opacity-90">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 text-sm border-t border-gray-800 pt-8">
+            &copy; 2024 EventNexus. All rights reserved.
         </div>
     </footer>
 
+    <!-- Persistent WhatsApp Widget -->
+    <a href="https://wa.me/1234567890" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl z-50 animate-bounce-slow hover:scale-110 transition-transform">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Event Drawer / Modal -->
+    <div id="event-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black bg-opacity-80 backdrop-blur-md transition-opacity" onclick="closeModal()"></div>
+
+        <!-- Modal Content -->
+        <div class="relative bg-charcoal w-full max-w-5xl mx-4 rounded-3xl shadow-2xl overflow-hidden modal-content flex flex-col md:flex-row max-h-[90vh]">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 bg-black bg-opacity-50 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-opacity-80 transition">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Left Side: Video / Details -->
+            <div class="md:w-1/2 bg-obsidian flex flex-col">
+                <div class="relative h-48 md:h-64 bg-black">
+                    <iframe id="modal-video" class="w-full h-full" src="" title="Event Teaser" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="p-6 md:p-8 overflow-y-auto">
+                    <h2 id="modal-title" class="text-3xl font-bold mb-2">Event Title</h2>
+                    <p id="modal-artist" class="text-gray-400 mb-6 text-lg">Artist Info</p>
+
+                    <div class="space-y-4 text-sm bg-charcoal p-4 rounded-xl">
+                        <div class="flex items-center">
+                            <i class="fas fa-calendar-alt text-cyan w-6 text-lg"></i>
+                            <span id="modal-date" class="font-medium text-white">Date</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-neonViolet w-6 text-lg"></i>
+                            <span id="modal-venue" class="font-medium text-white">Venue</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h4 class="font-bold text-lg mb-4 text-white">Event Schedule</h4>
+                        <ul class="text-sm text-gray-400 space-y-3 relative border-l border-gray-700 ml-3 pl-4">
+                            <li class="relative">
+                                <div class="absolute -left-[21px] top-1 w-2.5 h-2.5 bg-cyan rounded-full"></div>
+                                <span class="font-bold text-white">18:00</span> - Doors Open & Pre-show
+                            </li>
+                            <li class="relative">
+                                <div class="absolute -left-[21px] top-1 w-2.5 h-2.5 bg-neonViolet rounded-full"></div>
+                                <span class="font-bold text-white">19:30</span> - Opening Acts
+                            </li>
+                            <li class="relative">
+                                <div class="absolute -left-[21px] top-1 w-2.5 h-2.5 bg-amber rounded-full"></div>
+                                <span class="font-bold text-white">21:00</span> - Main Event Starts
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Booking & Tiers -->
+            <div class="md:w-1/2 p-6 md:p-8 flex flex-col justify-between overflow-y-auto">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-white">Select Tickets</h3>
+
+                    <!-- Interactive 3D Seating/Tier Selector -->
+                    <div class="space-y-4 mb-8" id="tier-container">
+                        <div class="tier-card border border-gray-700 bg-obsidian rounded-xl p-5 cursor-pointer selected group hover:border-cyan" onclick="selectTier(this, 'Early Bird', 80)">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-cyan text-lg">Early Bird</div>
+                                    <div class="text-sm text-gray-400">General Admission - Limited</div>
+                                </div>
+                                <div class="font-bold text-2xl text-white tier-price">$80</div>
+                            </div>
+                        </div>
+                        <div class="tier-card border border-gray-700 bg-obsidian rounded-xl p-5 cursor-pointer group hover:border-amber" onclick="selectTier(this, 'General', 150)">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-amber text-lg">General</div>
+                                    <div class="text-sm text-gray-400">Standard Entry</div>
+                                </div>
+                                <div class="font-bold text-2xl text-white tier-price">$150</div>
+                            </div>
+                        </div>
+                        <div class="tier-card border border-gray-700 bg-obsidian rounded-xl p-5 cursor-pointer group hover:border-neonViolet" onclick="selectTier(this, 'VIP', 299)">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-neonViolet text-lg">VIP Lounge</div>
+                                    <div class="text-sm text-gray-400">Premium Seating & Drinks</div>
+                                </div>
+                                <div class="font-bold text-2xl text-white tier-price">$299</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ticket Counter -->
+                    <div class="flex justify-between items-center bg-obsidian border border-gray-800 p-5 rounded-xl mb-8">
+                        <span class="font-semibold text-gray-300">Quantity</span>
+                        <div class="flex items-center space-x-5">
+                            <button class="bg-charcoal text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-700 transition" onclick="updateQty(-1)"><i class="fas fa-minus"></i></button>
+                            <span id="ticket-qty" class="font-bold text-2xl w-6 text-center text-white">1</span>
+                            <button class="bg-charcoal text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-700 transition" onclick="updateQty(1)"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 border-t border-gray-800 pt-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-gray-400 text-lg">Total Price</span>
+                        <span id="total-price" class="text-4xl font-bold gradient-text">$80</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <button class="w-full bg-gradient-to-r from-neonViolet to-cyan text-white py-4 rounded-xl font-bold btn-3d text-lg" onclick="alert('Proceeding to Checkout...')">
+                            Proceed to Checkout
+                        </button>
+                        <button id="wa-book-btn" class="w-full bg-transparent border-2 border-[#25D366] text-[#25D366] py-3.5 rounded-xl font-bold hover:bg-[#25D366] hover:text-white transition-colors flex items-center justify-center space-x-2 text-lg">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                            <span>Book via WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Lightbox -->
+    <div id="video-lightbox" class="fixed inset-0 z-[110] flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-95 transition-opacity" onclick="closeVideoLightbox()"></div>
+        <div class="relative w-full max-w-5xl mx-4 z-10">
+            <button onclick="closeVideoLightbox()" class="absolute -top-12 right-0 text-white text-4xl hover:text-gray-400 transition">&times;</button>
+            <div class="relative" style="padding-top: 56.25%;">
+                <iframe id="lightbox-iframe" class="absolute inset-0 w-full h-full rounded-xl shadow-2xl" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // --- 1. Three.js Hero Visualizer ---
+        const initThreeJS = () => {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 30;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Create particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 2500;
+            const posArray = new Float32Array(particlesCount * 3);
+            const colorsArray = new Float32Array(particlesCount * 3);
+
+            const color1 = new THREE.Color(0x45f3ff); // Cyan
+            const color2 = new THREE.Color(0xbc00dd); // Violet
+
+            for(let i = 0; i < particlesCount * 3; i+=3) {
+                posArray[i] = (Math.random() - 0.5) * 120;
+                posArray[i+1] = (Math.random() - 0.5) * 120;
+                posArray[i+2] = (Math.random() - 0.5) * 120;
+
+                const mix = Math.random();
+                const mixedColor = color1.clone().lerp(color2, mix);
+                colorsArray[i] = mixedColor.r;
+                colorsArray[i+1] = mixedColor.g;
+                colorsArray[i+2] = mixedColor.b;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+
+            const material = new THREE.PointsMaterial({
+                size: 0.15,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, material);
+            scene.add(particlesMesh);
+
+            // Mouse parallax effect
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+
+            const clock = new THREE.Clock();
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                targetX = mouseX * 0.001;
+                targetY = mouseY * 0.001;
+
+                particlesMesh.rotation.y += 0.001;
+                particlesMesh.rotation.x += 0.0005;
+
+                particlesMesh.rotation.y += 0.05 * (targetX - particlesMesh.rotation.y);
+                particlesMesh.rotation.x += 0.05 * (targetY - particlesMesh.rotation.x);
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Resize handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        initThreeJS();
+
+        // --- 2. Play Teaser Background Video ---
+        const playBtn = document.getElementById('play-teaser-btn');
+        const heroSection = document.getElementById('hero');
+
+        playBtn.addEventListener('click', () => {
+            heroSection.classList.toggle('video-active');
+            if(heroSection.classList.contains('video-active')) {
+                playBtn.innerHTML = '<i class="fas fa-pause mr-2"></i> Pause Teaser';
+            } else {
+                playBtn.innerHTML = '<i class="fas fa-play mr-2"></i> Play Teaser';
+            }
+        });
+
+        // --- 3. Event Modal State Management ---
+        let currentEvent = {};
+        let currentTier = { name: 'Early Bird', price: 80 };
+        let quantity = 1;
+        const phone = '1234567890'; // WhatsApp number
+
+        const updatePrice = () => {
+            document.getElementById('total-price').innerText = '$' + (currentTier.price * quantity);
+            updateWhatsAppLink();
+        };
+
+        const updateQty = (change) => {
+            if (quantity + change > 0) {
+                quantity += change;
+                document.getElementById('ticket-qty').innerText = quantity;
+                updatePrice();
+            }
+        };
+
+        const selectTier = (element, tierName, price) => {
+            // Remove selected class from all
+            document.querySelectorAll('.tier-card').forEach(card => card.classList.remove('selected'));
+            // Add to clicked
+            element.classList.add('selected');
+
+            currentTier = { name: tierName, price: price };
+            updatePrice();
+        };
+
+        const updateWhatsAppLink = () => {
+            // text=Hi, I want to book [Event Name] - [Ticket Tier] for [Date]
+            const text = `Hi, I want to book ${currentEvent.name} - ${quantity}x ${currentTier.name} Ticket(s) for ${currentEvent.date}. Total: $${currentTier.price * quantity}`;
+            const encodedText = encodeURIComponent(text);
+            document.getElementById('wa-book-btn').onclick = () => {
+                window.open(`https://wa.me/${phone}?text=${encodedText}`, '_blank');
+            };
+        };
+
+        const openModal = (name, date, venue, basePrice, artist, videoUrl) => {
+            currentEvent = { name, date, venue, basePrice, artist };
+            quantity = 1;
+
+            document.getElementById('modal-title').innerText = name;
+            document.getElementById('modal-date').innerText = date;
+            document.getElementById('modal-venue').innerText = venue;
+            document.getElementById('modal-artist').innerText = artist;
+            document.getElementById('ticket-qty').innerText = quantity;
+
+            // Set Modal Video
+            document.getElementById('modal-video').src = videoUrl + "?autoplay=1&mute=1";
+
+            // Update Tier Prices dynamically based on basePrice
+            let t1Price = basePrice;
+            let t2Price = Math.round(basePrice * 1.5);
+            let t3Price = Math.round(basePrice * 2.5);
+
+            const cards = document.querySelectorAll('.tier-card');
+
+            cards[0].onclick = () => selectTier(cards[0], 'Early Bird', t1Price);
+            cards[0].querySelector('.tier-price').innerText = '$'+t1Price;
+
+            cards[1].onclick = () => selectTier(cards[1], 'General', t2Price);
+            cards[1].querySelector('.tier-price').innerText = '$'+t2Price;
+
+            cards[2].onclick = () => selectTier(cards[2], 'VIP', t3Price);
+            cards[2].querySelector('.tier-price').innerText = '$'+t3Price;
+
+            // Auto select first tier
+            selectTier(cards[0], 'Early Bird', t1Price);
+
+            document.getElementById('event-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        };
+
+        const closeModal = () => {
+            document.getElementById('event-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            document.getElementById('modal-video').src = ""; // Stop video
+        };
+
+        // --- 4. Video Lightbox ---
+        const openVideoLightbox = (url) => {
+            document.getElementById('lightbox-iframe').src = url + "?autoplay=1";
+            document.getElementById('video-lightbox').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeVideoLightbox = () => {
+            document.getElementById('lightbox-iframe').src = "";
+            document.getElementById('video-lightbox').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        };
+
+        // --- 5. Sticky Navbar effect ---
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-3');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('py-3');
+                navbar.classList.add('py-4');
+            }
+        });
+    </script>
 </body>
 </html>
