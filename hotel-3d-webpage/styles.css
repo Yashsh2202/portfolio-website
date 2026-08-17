@@ -1,0 +1,163 @@
+/* 1. 3D Global Settings */
+body {
+    perspective: 1000px;
+    scroll-behavior: smooth;
+}
+
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.transform-style-3d {
+    transform-style: preserve-3d;
+}
+
+/* 2. 3D Hover & Tilt Effects */
+.hover-3d-tilt {
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s ease;
+    transform-style: preserve-3d;
+}
+
+.hover-3d-tilt:hover {
+    transform: translateY(-10px) rotateX(4deg) rotateY(4deg) translateZ(20px);
+    box-shadow: -15px 20px 30px rgba(0,0,0,0.15);
+}
+
+/* 3. 3D Text Effect */
+.text-3d {
+    text-shadow: 1px 1px 0 #d1d5db,
+                 2px 2px 0 #d1d5db,
+                 3px 3px 0 #9ca3af,
+                 4px 4px 0 #9ca3af,
+                 5px 5px 10px rgba(0,0,0,0.15),
+                 10px 10px 20px rgba(0,0,0,0.1);
+}
+
+/* 4. Floating Animations */
+@keyframes float-3d {
+    0% { transform: translateZ(0px) translateY(0px) rotateX(5deg) rotateY(5deg); }
+    50% { transform: translateZ(30px) translateY(-15px) rotateX(-2deg) rotateY(-5deg); }
+    100% { transform: translateZ(0px) translateY(0px) rotateX(5deg) rotateY(5deg); }
+}
+
+.floating-3d {
+    animation: float-3d 6s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+/* 5. Flip Cards for Specialties */
+.flip-card {
+    background-color: transparent;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy flip */
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+/* 6. Utility Animations */
+.animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .85; }
+}
+
+.shadow-pulse {
+    animation: shadowPulse 2s infinite;
+}
+
+@keyframes shadowPulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+.animate-spin-slow {
+    animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 7. Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1d4ed8;
+}
+
+/* 8. Navigation Transitions */
+nav {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+}
+nav.scrolled {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* 9. Tooltip for Floating Buttons */
+.tooltip-trigger {
+    position: relative;
+}
+.tooltip-trigger::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 120%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1f2937;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+}
+.tooltip-trigger:hover::before {
+    opacity: 1;
+}
+
+/* Form Steps utility classes for JS */
+.form-step {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
