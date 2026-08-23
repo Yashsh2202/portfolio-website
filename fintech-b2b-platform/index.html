@@ -171,30 +171,50 @@
 
                         <!-- Tab Content: Mobile Recharge -->
                         <div id="tab-recharge" class="hero-tab-content">
-                            <form class="flex flex-col md:flex-row gap-4">
-                                <div class="flex-1">
-                                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Mobile Number</label>
-                                    <div class="relative">
-                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                            <span class="text-slate-500 dark:text-slate-400">+91</span>
+                            <form class="flex flex-col gap-4">
+                                <div class="flex flex-col md:flex-row gap-4">
+                                    <div class="flex-1">
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Mobile Number</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                <span class="text-slate-500 dark:text-slate-400">+91</span>
+                                            </div>
+                                            <input type="text" id="recharge-mobile" class="block w-full pl-12 pr-3 py-3 border border-slate-300 dark:border-slate-600 rounded-xl leading-5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent sm:text-sm transition-shadow" placeholder="9876543210" required>
                                         </div>
-                                        <input type="text" class="block w-full pl-12 pr-3 py-3 border border-slate-300 dark:border-slate-600 rounded-xl leading-5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent sm:text-sm transition-shadow" placeholder="9876543210">
+                                    </div>
+                                    <div class="flex-1">
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Operator</label>
+                                        <select id="recharge-operator" class="block w-full pl-3 pr-10 py-3 text-base border border-slate-300 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent sm:text-sm" required>
+                                            <option value="Jio">Jio</option>
+                                            <option value="Airtel">Airtel</option>
+                                            <option value="Vi">Vi</option>
+                                            <option value="BSNL">BSNL</option>
+                                        </select>
                                     </div>
                                 </div>
-                                <div class="flex-1">
-                                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Operator</label>
-                                    <select class="block w-full pl-3 pr-10 py-3 text-base border border-slate-300 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent sm:text-sm">
-                                        <option>Jio</option>
-                                        <option>Airtel</option>
-                                        <option>Vi</option>
-                                        <option>BSNL</option>
-                                    </select>
+                                <div class="flex flex-col md:flex-row gap-4">
+                                    <div class="flex-1">
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Circle</label>
+                                        <select id="recharge-circle" class="block w-full pl-3 pr-10 py-3 text-base border border-slate-300 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent sm:text-sm" required>
+                                            <option value="Delhi">Delhi</option>
+                                            <option value="Mumbai">Mumbai</option>
+                                            <option value="Maharashtra">Maharashtra</option>
+                                            <option value="Karnataka">Karnataka</option>
+                                            <option value="Tamil Nadu">Tamil Nadu</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex-1">
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Amount (₹)</label>
+                                        <input type="number" id="recharge-amount" class="block w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl leading-5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent sm:text-sm" placeholder="Enter Amount" required min="10">
+                                    </div>
+                                    <div class="flex items-end">
+                                        <button type="submit" class="w-full md:w-auto px-8 py-3 border border-transparent text-sm font-semibold rounded-xl text-white bg-accent hover:bg-emerald-500 shadow-md shadow-accent/30 transition-colors">
+                                            Recharge Now
+                                        </button>
+                                    </div>
                                 </div>
-                                <div class="flex items-end">
-                                    <button type="button" class="w-full md:w-auto px-8 py-3 border border-transparent text-sm font-semibold rounded-xl text-white bg-accent hover:bg-emerald-500 shadow-md shadow-accent/30 transition-colors">
-                                        Fetch Plans
-                                    </button>
-                                </div>
+                                <!-- Message Container -->
+                                <div id="recharge-message" class="hidden mt-4 p-4 rounded-xl text-sm font-medium"></div>
                             </form>
                         </div>
 

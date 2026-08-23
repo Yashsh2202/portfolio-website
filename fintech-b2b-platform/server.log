@@ -1,12 +1,24 @@
-127.0.0.1 - - [23/Aug/2026 05:23:49] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:23:49] "GET /styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:23:49] "GET /script.js HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:26:23] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:26:23] "GET /styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:26:23] "GET /script.js HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:36:35] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:36:35] "GET /styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:36:35] "GET /script.js HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:54:37] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:54:37] "GET /styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [23/Aug/2026 05:54:37] "GET /script.js HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/http/server.py", line 1329, in <module>
+    test(
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/http/server.py", line 1276, in test
+    with ServerClass(addr, HandlerClass) as httpd:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/http/server.py", line 1323, in server_bind
+    return super().server_bind()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/home/jules/.pyenv/versions/3.12.13/lib/python3.12/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 98] Address already in use
+127.0.0.1 - - [23/Aug/2026 07:14:27] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Aug/2026 07:14:27] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Aug/2026 07:14:27] "GET /script.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Aug/2026 07:15:13] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Aug/2026 07:15:13] "GET /script.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Aug/2026 07:15:13] "GET /styles.css HTTP/1.1" 200 -

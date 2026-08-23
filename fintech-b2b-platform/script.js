@@ -89,26 +89,67 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Backend API Form Submission Placeholders
+    // Backend API Form Submission Handlers
     // Mobile Recharge Form
     const rechargeForm = document.querySelector('#tab-recharge form');
     if (rechargeForm) {
-        rechargeForm.addEventListener('submit', (e) => {
+        rechargeForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = rechargeForm.querySelector('button');
             const originalText = btn.innerText;
             btn.innerText = 'Processing...';
+            btn.disabled = true;
 
-            // Simulating API Call: POST /api/recharge/process
-            setTimeout(() => {
-                alert('Success: Mobile Recharge API endpoint (/api/recharge/process) called successfully!');
+            const msgContainer = document.getElementById('recharge-message');
+            msgContainer.classList.add('hidden');
+            msgContainer.className = 'hidden mt-4 p-4 rounded-xl text-sm font-medium'; // Reset classes
+
+            const payload = {
+                mobileNumber: document.getElementById('recharge-mobile').value,
+                operator: document.getElementById('recharge-operator').value,
+                circle: document.getElementById('recharge-circle').value,
+                amount: document.getElementById('recharge-amount').value
+            };
+
+            try {
+                // Actual API Call to local backend
+                const response = await fetch('http://localhost:3000/api/recharge/process', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                msgContainer.classList.remove('hidden');
+
+                if (response.ok) {
+                    if (data.status === 'Success') {
+                        msgContainer.classList.add('bg-emerald-100', 'text-emerald-800', 'border', 'border-emerald-200');
+                    } else if (data.status === 'Pending') {
+                        msgContainer.classList.add('bg-amber-100', 'text-amber-800', 'border', 'border-amber-200');
+                    } else {
+                        msgContainer.classList.add('bg-red-100', 'text-red-800', 'border', 'border-red-200');
+                    }
+                    msgContainer.innerHTML = `<strong>${data.status}:</strong> ${data.message} <br> Ref: ${data.data?.transaction_id || 'N/A'}`;
+                    rechargeForm.reset();
+                } else {
+                    msgContainer.classList.add('bg-red-100', 'text-red-800', 'border', 'border-red-200');
+                    msgContainer.innerHTML = `<strong>Error:</strong> ${data.message || 'Transaction failed'}`;
+                }
+
+            } catch (error) {
+                console.error('Fetch error:', error);
+                msgContainer.classList.remove('hidden');
+                msgContainer.classList.add('bg-red-100', 'text-red-800', 'border', 'border-red-200');
+                msgContainer.innerHTML = `<strong>Network Error:</strong> Cannot connect to server. Ensure backend is running.`;
+            } finally {
                 btn.innerText = originalText;
-                rechargeForm.reset();
-            }, 1000);
+                btn.disabled = false;
+            }
         });
-        // Make the button type="submit" for the event listener to work
-        const rechargeBtn = rechargeForm.querySelector('button');
-        if(rechargeBtn) rechargeBtn.type = 'submit';
     }
 
     // DTH Form
