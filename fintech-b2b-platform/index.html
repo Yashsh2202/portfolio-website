@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Recharge & Fintech B2B Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        'primary-light': '#1E40AF',
+                        accent: '#10B981',
+                        'accent-cyan': '#06B6D4',
+                        background: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glassmorphism {
+                @apply bg-white/70 backdrop-blur-md border border-white/20 dark:bg-slate-800/70 dark:border-slate-700/50;
+            }
+            .glass-card {
+                @apply bg-white dark:bg-slate-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700;
+            }
+        }
+    </style>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background text-slate-800 font-sans transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full top-0 z-50 glassmorphism transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="w-10 h-10 bg-accent rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-accent/30">
+                        <i class="ri-flashlight-fill"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-primary dark:text-white tracking-tight">Fin<span class="text-accent">B2B</span></span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#services" class="text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-accent font-medium transition-colors">Services</a>
+                    <a href="#solutions" class="text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-accent font-medium transition-colors">Solutions</a>
+                    <a href="#pricing" class="text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-accent font-medium transition-colors">Pricing</a>
+                    <a href="#developers" class="text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-accent font-medium transition-colors">Developers</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle" class="p-2 rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors focus:outline-none">
+                        <i id="theme-icon" class="ri-moon-line text-xl"></i>
+                    </button>
+                    <a href="#" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-sm font-semibold rounded-xl text-white bg-primary hover:bg-primary-light dark:bg-accent dark:hover:bg-emerald-500 shadow-md transition-all duration-200">
+                        Dashboard Login
+                    </a>
+
+                    <!-- Mobile menu button -->
+                    <button class="md:hidden p-2 rounded-md text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">
+                        <i class="ri-menu-3-line text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden pt-16 pb-32 lg:pt-32 lg:pb-40">
+            <!-- Background decorative elements -->
+            <div class="absolute top-0 right-0 -z-10 transform translate-x-1/2 -translate-y-1/2">
+                <div class="w-96 h-96 bg-accent-cyan/20 dark:bg-accent-cyan/10 rounded-full blur-3xl"></div>
+            </div>
+            <div class="absolute bottom-0 left-0 -z-10 transform -translate-x-1/2 translate-y-1/2">
+                <div class="w-96 h-96 bg-accent/20 dark:bg-accent/10 rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-300 mb-8 border border-slate-200 dark:border-slate-700">
+                        <span class="flex h-2 w-2 rounded-full bg-accent"></span>
+                        New: Unified API Platform v2.0
+                    </div>
+
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-primary dark:text-white tracking-tight mb-8 leading-tight">
+                        The Ultimate <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-cyan">B2B Fintech</span> Infrastructure
+                    </h1>
+
+                    <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed max-w-3xl mx-auto">
+                        Empower your business with our robust multi-recharge and financial services platform. Lightning-fast APIs, high success rates, and bank-grade security.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-xl text-white bg-primary hover:bg-primary-light dark:bg-accent dark:hover:bg-emerald-500 shadow-xl shadow-primary/20 dark:shadow-accent/20 transition-all duration-300 hover:-translate-y-1">
+                            Start Building Now
+                            <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                        <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-xl text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 dark:bg-slate-800 dark:text-white dark:border-slate-700 dark:hover:bg-slate-700 transition-all duration-300">
+                            Talk to Sales
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dashboard Mockup -->
+                <div class="mt-20 relative mx-auto max-w-5xl">
+                    <div class="glass-card p-2 sm:p-4 border border-slate-200/50 dark:border-slate-700/50 relative">
+                        <!-- Mac-like window buttons -->
+                        <div class="absolute top-4 left-4 flex gap-2 sm:hidden md:flex">
+                            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=2000" alt="Dashboard Preview" class="rounded-xl w-full object-cover shadow-2xl h-[300px] sm:h-[400px] md:h-[600px] opacity-90">
+
+                        <!-- Floating Stats Card -->
+                        <div class="absolute -right-4 md:-right-10 -bottom-10 glassmorphism p-6 rounded-2xl shadow-xl border border-white/40 dark:border-slate-600/40 w-64 hidden sm:block">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-accent">
+                                    <i class="ri-check-double-line text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Success Rate</p>
+                                    <p class="text-2xl font-bold text-slate-800 dark:text-white">99.99%</p>
+                                </div>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+                                <div class="bg-accent h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Services Grid Section -->
+        <section id="services" class="py-24 bg-slate-50 dark:bg-slate-800/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary dark:text-white mb-4">Comprehensive Fintech Solutions</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400">Everything you need to launch and scale your B2B financial services business in one unified platform.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="service-card glass-card p-8 group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-accent mb-6">
+                            <i class="ri-smartphone-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Multi-Recharge</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">High-margin prepaid, postpaid, and DTH recharges across all major operators with instant settlement.</p>
+                        <a href="#" class="inline-flex items-center mt-6 text-accent font-semibold hover:text-emerald-400 transition-colors">
+                            Explore API <i class="ri-arrow-right-line ml-1"></i>
+                        </a>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="service-card glass-card p-8 group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-accent-cyan/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-100 dark:bg-cyan-900/50 flex items-center justify-center text-accent-cyan mb-6">
+                            <i class="ri-bill-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Bill Payments</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Integrated BBPS platform for electricity, gas, water, and broadband bill collections.</p>
+                        <a href="#" class="inline-flex items-center mt-6 text-accent-cyan font-semibold hover:text-cyan-400 transition-colors">
+                            Explore API <i class="ri-arrow-right-line ml-1"></i>
+                        </a>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="service-card glass-card p-8 group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-500 mb-6">
+                            <i class="ri-bank-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">AEPS System</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Aadhaar Enabled Payment System for cash withdrawal, balance enquiry, and mini statements.</p>
+                        <a href="#" class="inline-flex items-center mt-6 text-indigo-500 font-semibold hover:text-indigo-400 transition-colors">
+                            Explore API <i class="ri-arrow-right-line ml-1"></i>
+                        </a>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="service-card glass-card p-8 group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-900/50 flex items-center justify-center text-purple-500 mb-6">
+                            <i class="ri-exchange-dollar-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Money Transfer</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Domestic Money Transfer (DMT) with IMPS and NEFT support for instant account credits.</p>
+                        <a href="#" class="inline-flex items-center mt-6 text-purple-500 font-semibold hover:text-purple-400 transition-colors">
+                            Explore API <i class="ri-arrow-right-line ml-1"></i>
+                        </a>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="service-card glass-card p-8 group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-amber-500 mb-6">
+                            <i class="ri-plane-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Travel Booking</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Flight, bus, and hotel booking APIs to expand your service offerings and maximize revenue.</p>
+                        <a href="#" class="inline-flex items-center mt-6 text-amber-500 font-semibold hover:text-amber-400 transition-colors">
+                            Explore API <i class="ri-arrow-right-line ml-1"></i>
+                        </a>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="service-card glass-card p-8 group relative overflow-hidden border-2 border-dashed border-slate-300 dark:border-slate-700 bg-transparent flex flex-col items-center justify-center text-center hover:border-accent hover:bg-slate-50 dark:hover:bg-slate-800">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 mb-4 group-hover:text-accent group-hover:bg-emerald-100 dark:group-hover:bg-emerald-900/50 transition-colors">
+                            <i class="ri-add-line text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">And much more</h3>
+                        <p class="text-slate-500 dark:text-slate-400">View our complete API catalog</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Branding -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center text-white font-bold shadow-md shadow-accent/30">
+                            <i class="ri-flashlight-fill"></i>
+                        </div>
+                        <span class="font-bold text-xl text-primary dark:text-white tracking-tight">Fin<span class="text-accent">B2B</span></span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 mb-6">
+                        Building the next generation of financial infrastructure for businesses worldwide.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-primary dark:hover:text-white transition-colors"><i class="ri-twitter-x-line text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-primary dark:hover:text-white transition-colors"><i class="ri-github-line text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-primary dark:hover:text-white transition-colors"><i class="ri-linkedin-fill text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-semibold text-slate-900 dark:text-white mb-6 uppercase tracking-wider text-sm">Products</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">Multi-Recharge API</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">BBPS Integration</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">AEPS Services</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">Payouts API</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-slate-900 dark:text-white mb-6 uppercase tracking-wider text-sm">Developers</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">Documentation</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">API Reference</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">Status</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">GitHub</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-slate-900 dark:text-white mb-6 uppercase tracking-wider text-sm">Company</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">About</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 dark:text-slate-400 text-sm">
+                    &copy; 2024 FinB2B Platform. All rights reserved.
+                </p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
