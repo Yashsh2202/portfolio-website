@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Recharge & Fintech B2B Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        primaryLight: '#1E293B',
+                        accent: '#10B981',
+                        accentHover: '#059669',
+                        bgSoft: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .dark .glassmorphism {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        /* Hide scrollbar for ticker */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-bgSoft text-slate-800 dark:bg-primary dark:text-slate-200 transition-colors duration-300 font-sans">
+
+    <!-- Top Status Ticker -->
+    <div class="bg-primaryLight text-white text-sm py-2 overflow-hidden flex items-center">
+        <div class="container mx-auto px-4 flex justify-between items-center whitespace-nowrap">
+            <div class="flex items-center space-x-2">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
+                </span>
+                <span class="font-medium">Live Server Status:</span>
+                <span class="ml-2 animate-marquee inline-block">All systems operational | Recent Success Rate: 99.8% | BBPS Uptime: 100%</span>
+            </div>
+            <div class="hidden md:flex space-x-4 items-center">
+                <a href="#" class="hover:text-accent transition"><i class="ri-customer-service-2-line"></i> Support: +91 98765 43210</a>
+                <button id="theme-toggle" class="hover:text-accent transition focus:outline-none">
+                    <i class="ri-moon-line" id="theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 glassmorphism shadow-sm dark:shadow-slate-800/50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-primary dark:text-white flex items-center gap-2">
+                <div class="bg-accent text-white p-1 rounded-lg">
+                    <i class="ri-wallet-3-fill"></i>
+                </div>
+                Fin<span class="text-accent">Pe</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex space-x-8 items-center font-medium">
+                <a href="#home" class="text-primary hover:text-accent dark:text-slate-200 dark:hover:text-accent transition">Home</a>
+                <a href="#services" class="text-primary hover:text-accent dark:text-slate-200 dark:hover:text-accent transition">Services</a>
+                <a href="#commission" class="text-primary hover:text-accent dark:text-slate-200 dark:hover:text-accent transition">Commission Slab</a>
+                <a href="#api" class="text-primary hover:text-accent dark:text-slate-200 dark:hover:text-accent transition">API Docs</a>
+                <a href="#contact" class="text-primary hover:text-accent dark:text-slate-200 dark:hover:text-accent transition">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden lg:flex items-center space-x-4">
+                <button onclick="openModal('loginModal')" class="text-primary font-medium hover:text-accent dark:text-slate-200 transition">Login / Register</button>
+                <a href="#" class="bg-primary hover:bg-primaryLight text-white px-5 py-2.5 rounded-full font-medium transition flex items-center gap-2 dark:bg-white dark:text-primary dark:hover:bg-slate-200">
+                    <i class="ri-android-fill text-accent"></i> Get App
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden text-2xl text-primary dark:text-white focus:outline-none">
+                <i class="ri-menu-3-line"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav (Hidden by default) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-primary border-t border-slate-100 dark:border-slate-800 absolute w-full">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4 font-medium">
+                <a href="#home" class="text-primary dark:text-slate-200 hover:text-accent">Home</a>
+                <a href="#services" class="text-primary dark:text-slate-200 hover:text-accent">Services</a>
+                <a href="#commission" class="text-primary dark:text-slate-200 hover:text-accent">Commission Slab</a>
+                <a href="#api" class="text-primary dark:text-slate-200 hover:text-accent">API Docs</a>
+                <a href="#contact" class="text-primary dark:text-slate-200 hover:text-accent">Contact</a>
+                <hr class="border-slate-200 dark:border-slate-700">
+                <button onclick="openModal('loginModal')" class="text-left text-primary dark:text-slate-200 hover:text-accent">Login / Register</button>
+                <a href="#" class="bg-primary text-white text-center py-2.5 rounded-lg flex justify-center items-center gap-2 dark:bg-white dark:text-primary">
+                    <i class="ri-android-fill text-accent"></i> Download Android App
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-20 pb-24 lg:pt-32 lg:pb-40 overflow-hidden">
+        <!-- Background decorative elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-accent opacity-10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-blue-500 opacity-10 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Hero Content -->
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent font-semibold text-sm mb-6 border border-accent/20">
+                        🚀 India's #1 B2B Fintech Platform
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-primary dark:text-white leading-tight mb-6">
+                        Next-Gen Multi-Recharge & Banking Utility Infrastructure <span class="text-accent">for Retailers</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Empower your retail business with our blazing-fast APIs and secure portal for Recharges, BBPS, AEPS, and Domestic Money Transfer.
+                    </p>
+
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 mb-10">
+                        <button class="bg-accent hover:bg-accentHover text-white px-8 py-3.5 rounded-full font-semibold transition shadow-lg shadow-accent/30 text-lg">
+                            Get Started Now
+                        </button>
+                        <button class="bg-white dark:bg-primaryLight border border-slate-200 dark:border-slate-700 hover:border-accent dark:hover:border-accent text-primary dark:text-white px-8 py-3.5 rounded-full font-semibold transition shadow-sm text-lg flex items-center gap-2">
+                            <i class="ri-file-code-line"></i> Explore APIs
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Counter Badges -->
+                    <div class="grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-700 pt-8">
+                        <div>
+                            <h3 class="text-3xl font-bold text-primary dark:text-white mb-1 counter" data-target="50000">0</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Active Retailers</p>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-primary dark:text-white mb-1"><span class="counter" data-target="100">0</span>K+</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Daily Txns</p>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-primary dark:text-white mb-1"><span class="counter" data-target="99.9">0</span>%</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">API Uptime</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick-action Interactive Widget -->
+                <div class="lg:w-1/2 w-full max-w-md mx-auto">
+                    <div class="bg-white dark:bg-primaryLight rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 overflow-hidden">
+                        <!-- Widget Tabs -->
+                        <div class="flex bg-slate-50 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700">
+                            <button class="flex-1 py-4 text-sm font-semibold text-accent border-b-2 border-accent tab-btn" data-tab="mobile">
+                                <i class="ri-smartphone-line mr-1"></i> Mobile
+                            </button>
+                            <button class="flex-1 py-4 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-white transition tab-btn" data-tab="dth">
+                                <i class="ri-tv-2-line mr-1"></i> DTH
+                            </button>
+                            <button class="flex-1 py-4 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-white transition tab-btn" data-tab="bill">
+                                <i class="ri-file-list-3-line mr-1"></i> Bills
+                            </button>
+                        </div>
+
+                        <!-- Widget Content -->
+                        <div class="p-6">
+                            <!-- Mobile Tab -->
+                            <div id="tab-mobile" class="tab-content block">
+                                <form onsubmit="event.preventDefault(); alert('Recharge Initiated! API Call Placeholder: /api/recharge/process');">
+                                    <div class="mb-4">
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Mobile Number</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                <i class="ri-smartphone-line text-slate-400"></i>
+                                            </div>
+                                            <input type="tel" placeholder="Enter 10 digit number" class="w-full pl-10 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition dark:text-white" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4 grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Operator</label>
+                                            <select class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-primary focus:outline-none focus:ring-2 focus:ring-accent dark:text-white">
+                                                <option>Jio</option>
+                                                <option>Airtel</option>
+                                                <option>Vi</option>
+                                                <option>BSNL</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Circle</label>
+                                            <select class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-primary focus:outline-none focus:ring-2 focus:ring-accent dark:text-white">
+                                                <option>Delhi</option>
+                                                <option>Mumbai</option>
+                                                <option>Karnataka</option>
+                                                <option>All India</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-6">
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Amount (₹)</label>
+                                        <input type="number" placeholder="Enter Amount" class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-primary focus:outline-none focus:ring-2 focus:ring-accent transition dark:text-white" required>
+                                        <a href="#" class="text-xs text-accent mt-1 inline-block hover:underline">View Plans</a>
+                                    </div>
+                                    <button type="submit" class="w-full bg-primary hover:bg-primaryLight dark:bg-white dark:text-primary dark:hover:bg-slate-200 text-white py-3.5 rounded-lg font-semibold transition shadow-md">
+                                        Proceed to Recharge
+                                    </button>
+                                </form>
+                            </div>
+                            <!-- DTH Tab -->
+                            <div id="tab-dth" class="tab-content hidden">
+                                <form onsubmit="event.preventDefault(); alert('DTH Recharge Initiated!');">
+                                    <div class="mb-4">
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Operator</label>
+                                        <select class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-primary focus:outline-none focus:ring-2 focus:ring-accent dark:text-white">
+                                            <option>Tata Play</option>
+                                            <option>Airtel Digital TV</option>
+                                            <option>Dish TV</option>
+                                            <option>Sun Direct</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Subscriber ID / VCN</label>
+                                        <input type="text" placeholder="Enter Subscriber ID" class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-primary focus:outline-none focus:ring-2 focus:ring-accent transition dark:text-white" required>
+                                    </div>
+                                    <div class="mb-6">
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Amount (₹)</label>
+                                        <input type="number" placeholder="Enter Amount" class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-primary focus:outline-none focus:ring-2 focus:ring-accent transition dark:text-white" required>
+                                    </div>
+                                    <button type="submit" class="w-full bg-primary hover:bg-primaryLight dark:bg-white dark:text-primary dark:hover:bg-slate-200 text-white py-3.5 rounded-lg font-semibold transition shadow-md">
+                                        Recharge DTH
+                                    </button>
+                                </form>
+                            </div>
+                            <!-- Bill Tab -->
+                            <div id="tab-bill" class="tab-content hidden">
+                                <div class="text-center py-8">
+                                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 text-accent mb-4">
+                                        <i class="ri-shield-check-fill text-3xl"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-lg text-primary dark:text-white mb-2">BBPS Enabled Bill Payments</h4>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Pay electricity, water, gas, and more instantly.</p>
+                                    <button class="bg-primary text-white px-6 py-2 rounded-lg text-sm font-medium dark:bg-white dark:text-primary">Explore Billers</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Services Grid -->
+    <section id="services" class="py-20 bg-white dark:bg-primaryLight border-t border-slate-100 dark:border-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary dark:text-white mb-4">Comprehensive Service Portfolio</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">One platform, limitless possibilities. Offer a wide range of digital and financial services to your customers from a single wallet.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                <!-- Telecom -->
+                <div class="bg-bgSoft dark:bg-primary rounded-2xl p-6 border border-slate-100 dark:border-slate-700 card-hover text-center group">
+                    <div class="w-16 h-16 mx-auto bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ri-smartphone-line"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-primary dark:text-white mb-2">Telecom</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Prepaid & Postpaid Recharges (Jio, Airtel, Vi, BSNL)</p>
+                </div>
+                <!-- DTH -->
+                <div class="bg-bgSoft dark:bg-primary rounded-2xl p-6 border border-slate-100 dark:border-slate-700 card-hover text-center group">
+                    <div class="w-16 h-16 mx-auto bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-2xl flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ri-tv-2-line"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-primary dark:text-white mb-2">DTH Services</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Tata Play, Dish TV, Airtel DTV, Sun Direct</p>
+                </div>
+                <!-- BBPS -->
+                <div class="bg-bgSoft dark:bg-primary rounded-2xl p-6 border border-slate-100 dark:border-slate-700 card-hover text-center group">
+                    <div class="w-16 h-16 mx-auto bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ri-lightbulb-flash-line"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-primary dark:text-white mb-2">BBPS Utilities</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Electricity, Water, Gas, Broadband, Fastag, Insurance</p>
+                </div>
+                <!-- Fintech -->
+                <div class="bg-bgSoft dark:bg-primary rounded-2xl p-6 border border-slate-100 dark:border-slate-700 card-hover text-center group">
+                    <div class="w-16 h-16 mx-auto bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-2xl flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ri-bank-card-line"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-primary dark:text-white mb-2">Fintech & Banking</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">AEPS (Aadhaar ATM), Micro-ATM, DMT</p>
+                </div>
+                <!-- Govt Services -->
+                <div class="bg-bgSoft dark:bg-primary rounded-2xl p-6 border border-slate-100 dark:border-slate-700 card-hover text-center group">
+                    <div class="w-16 h-16 mx-auto bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-2xl flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ri-government-line"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-primary dark:text-white mb-2">Govt Services</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">PAN Card Reg & Correction (UTI/NSDL)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us & E-Commerce -->
+    <section class="py-20 bg-bgSoft dark:bg-primary relative">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+
+                <!-- Why Choose Us Grid -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary dark:text-white mb-4">Why Partner With Us?</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mb-10">We provide the most robust and rewarding B2B ecosystem for retailers and distributors in India.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-full bg-accent/10 flex items-center justify-center text-accent text-xl">
+                                <i class="ri-wallet-3-line"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary dark:text-white text-lg mb-1">Instant Commission</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Real-time settlement of highest market margins directly to your wallet.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-full bg-accent/10 flex items-center justify-center text-accent text-xl">
+                                <i class="ri-rocket-2-line"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary dark:text-white text-lg mb-1">High Success Rate</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Smart routing technology ensures 99.9% transaction success.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-full bg-accent/10 flex items-center justify-center text-accent text-xl">
+                                <i class="ri-customer-service-2-line"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary dark:text-white text-lg mb-1">24/7 Priority Support</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Dedicated relationship managers and quick dispute resolution.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-full bg-accent/10 flex items-center justify-center text-accent text-xl">
+                                <i class="ri-shield-keyhole-line"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary dark:text-white text-lg mb-1">Bank-Grade Security</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">AES encryption and strict compliance to protect your funds.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E-Commerce Preview -->
+                <div class="lg:w-1/2 w-full">
+                    <div class="bg-gradient-to-br from-primary to-primaryLight rounded-3xl p-8 text-white shadow-2xl relative overflow-hidden">
+                        <!-- Decorative circle -->
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-accent rounded-full opacity-20 blur-2xl"></div>
+
+                        <div class="flex justify-between items-start mb-8 relative z-10">
+                            <div>
+                                <span class="bg-white/20 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">Wholesale Store</span>
+                                <h3 class="text-2xl font-bold mt-3 mb-2">Hardware Solutions</h3>
+                                <p class="text-slate-300 text-sm">Equip your shop with premium devices.</p>
+                            </div>
+                            <i class="ri-shopping-cart-2-line text-4xl text-accent"></i>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 relative z-10">
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10 card-hover">
+                                <div class="h-24 bg-white/5 rounded-lg mb-3 flex items-center justify-center">
+                                    <i class="ri-printer-cloud-line text-4xl text-slate-300"></i>
+                                </div>
+                                <h4 class="font-semibold text-sm mb-1">Thermal Printer</h4>
+                                <p class="text-xs text-accent font-bold">₹1,499 <span class="text-slate-400 line-through text-[10px]">₹2,999</span></p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10 card-hover">
+                                <div class="h-24 bg-white/5 rounded-lg mb-3 flex items-center justify-center">
+                                    <i class="ri-calculator-line text-4xl text-slate-300"></i>
+                                </div>
+                                <h4 class="font-semibold text-sm mb-1">Micro-ATM mPOS</h4>
+                                <p class="text-xs text-accent font-bold">₹1,999 <span class="text-slate-400 line-through text-[10px]">₹3,499</span></p>
+                            </div>
+                        </div>
+
+                        <button class="w-full mt-6 bg-accent hover:bg-accentHover text-white py-3 rounded-xl font-semibold transition text-sm relative z-10">
+                            Visit Hardware Store <i class="ri-arrow-right-line ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white dark:bg-primaryLight border-t border-slate-100 dark:border-slate-800">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary dark:text-white mb-4">Frequently Asked Questions</h2>
+                <p class="text-slate-600 dark:text-slate-400">Everything you need to know about our services and billing.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-bgSoft dark:bg-primary transition-all duration-300">
+                    <button class="faq-btn w-full px-6 py-4 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-primary dark:text-white text-left">How fast is the wallet load process?</span>
+                        <i class="ri-arrow-down-s-line text-xl text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Wallet loads via UPI and Virtual Accounts (IMPS/NEFT/RTGS) are instant and reflect in your balance 24/7 automatically. Cash deposits may take 30-60 minutes during banking hours subject to verification.
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-bgSoft dark:bg-primary transition-all duration-300">
+                    <button class="faq-btn w-full px-6 py-4 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-primary dark:text-white text-left">What happens if a transaction is delayed or fails?</span>
+                        <i class="ri-arrow-down-s-line text-xl text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        If a transaction is marked "Pending", it usually resolves within 15-30 minutes. If it fails, the deducted amount is automatically refunded to your wallet instantly. You can track status via the 'Reports' section.
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-bgSoft dark:bg-primary transition-all duration-300">
+                    <button class="faq-btn w-full px-6 py-4 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-primary dark:text-white text-left">How do I start AEPS (Aadhaar ATM) services?</span>
+                        <i class="ri-arrow-down-s-line text-xl text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        To activate AEPS, you need to complete an e-KYC process using your own Aadhaar and PAN card on our portal. Once approved (usually within 2 hours), you can purchase a biometric device from our store and start offering cash withdrawal services.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-primaryLight dark:bg-[#0a0f1d] text-slate-300 py-16 border-t border-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <a href="#" class="text-2xl font-bold text-white flex items-center gap-2 mb-6">
+                        <div class="bg-accent text-white p-1 rounded-lg">
+                            <i class="ri-wallet-3-fill"></i>
+                        </div>
+                        Fin<span class="text-accent">Pe</span>
+                    </a>
+                    <p class="text-sm mb-6 text-slate-400">Providing next-generation payment and banking utility infrastructure to retailers across India since 2020.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-accent hover:text-white transition"><i class="ri-facebook-fill"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-accent hover:text-white transition"><i class="ri-twitter-x-line"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-accent hover:text-white transition"><i class="ri-linkedin-fill"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-accent hover:text-white transition"><i class="ri-instagram-line"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-accent transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-accent transition">Pricing & Commission</a></li>
+                        <li><a href="#" class="hover:text-accent transition">API Documentation</a></li>
+                        <li><a href="#" class="hover:text-accent transition">Hardware Store</a></li>
+                        <li><a href="#" class="hover:text-accent transition">Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-semibold text-lg mb-6">Contact Us</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="ri-map-pin-line text-accent mt-0.5"></i>
+                            <span>123 Fintech Tower, Cyber City,<br>Gurugram, Haryana 122002</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ri-phone-line text-accent"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ri-mail-line text-accent"></i>
+                            <span>support@finpe.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Certifications -->
+                <div>
+                    <h4 class="text-white font-semibold text-lg mb-6">Certifications</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="bg-white/10 px-3 py-2 rounded flex items-center justify-center border border-white/5">
+                            <span class="text-xs font-bold">BBPS APPROVED</span>
+                        </div>
+                        <div class="bg-white/10 px-3 py-2 rounded flex items-center justify-center border border-white/5">
+                            <span class="text-xs font-bold">NPCI PARTNER</span>
+                        </div>
+                        <div class="bg-white/10 px-3 py-2 rounded flex items-center justify-center border border-white/5">
+                            <span class="text-xs font-bold">ISO 27001:2013</span>
+                        </div>
+                        <div class="bg-white/10 px-3 py-2 rounded flex items-center justify-center border border-white/5">
+                            <span class="text-xs font-bold">PCI DSS SECURE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+                <p>&copy; 2023 FinPe B2B Solutions. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-slate-300 transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-slate-300 transition">Terms of Service</a>
+                    <a href="#" class="hover:text-slate-300 transition">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Widget -->
+    <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-lg hover:scale-110 transition-transform z-50">
+        <i class="ri-whatsapp-line"></i>
+    </a>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 z-[100] bg-black/60 hidden backdrop-blur-sm flex items-center justify-center px-4">
+        <div class="bg-white dark:bg-primaryLight w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in-up relative">
+            <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white focus:outline-none">
+                <i class="ri-close-line text-2xl"></i>
+            </button>
+            <div class="p-8">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold text-primary dark:text-white">Retailer Login</h3>
+                    <p class="text-slate-500 text-sm mt-2">Welcome back! Please enter your details.</p>
+                </div>
+                <form onsubmit="event.preventDefault(); alert('Auth API Placeholder: /api/auth/login');">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Mobile / Retailer ID</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-primary focus:outline-none focus:ring-2 focus:ring-accent dark:text-white" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+                        <input type="password" class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-primary focus:outline-none focus:ring-2 focus:ring-accent dark:text-white" required>
+                    </div>
+                    <div class="flex items-center justify-between mb-6">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded text-accent focus:ring-accent border-slate-300 bg-slate-50 dark:bg-primary dark:border-slate-700">
+                            <span class="ml-2 text-sm text-slate-600 dark:text-slate-400">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm font-medium text-accent hover:underline">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="w-full bg-primary hover:bg-primaryLight dark:bg-white dark:text-primary dark:hover:bg-slate-200 text-white py-3 rounded-lg font-semibold transition">
+                        Sign In
+                    </button>
+                </form>
+                <div class="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+                    Don't have an account? <a href="#" class="font-semibold text-accent hover:underline">Register Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
