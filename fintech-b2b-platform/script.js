@@ -68,6 +68,89 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuIcon.classList.remove('ri-menu-3-line');
+                mobileMenuIcon.classList.add('ri-close-line');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.remove('ri-close-line');
+                mobileMenuIcon.classList.add('ri-menu-3-line');
+            }
+        });
+    }
+
+    // Backend API Form Submission Placeholders
+    // Mobile Recharge Form
+    const rechargeForm = document.querySelector('#tab-recharge form');
+    if (rechargeForm) {
+        rechargeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = rechargeForm.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Processing...';
+
+            // Simulating API Call: POST /api/recharge/process
+            setTimeout(() => {
+                alert('Success: Mobile Recharge API endpoint (/api/recharge/process) called successfully!');
+                btn.innerText = originalText;
+                rechargeForm.reset();
+            }, 1000);
+        });
+        // Make the button type="submit" for the event listener to work
+        const rechargeBtn = rechargeForm.querySelector('button');
+        if(rechargeBtn) rechargeBtn.type = 'submit';
+    }
+
+    // DTH Form
+    const dthForm = document.querySelector('#tab-dth form');
+    if (dthForm) {
+        dthForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = dthForm.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Fetching...';
+
+            // Simulating API Call: POST /api/dth/info
+            setTimeout(() => {
+                alert('Success: DTH Info API endpoint (/api/dth/info) called successfully!');
+                btn.innerText = originalText;
+                dthForm.reset();
+            }, 1000);
+        });
+        const dthBtn = dthForm.querySelector('button');
+        if(dthBtn) dthBtn.type = 'submit';
+    }
+
+    // Bill Payment Form
+    const billForm = document.querySelector('#tab-bill form');
+    if (billForm) {
+        billForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = billForm.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Connecting...';
+
+            // Simulating API Call: POST /api/bbps/fetch
+            setTimeout(() => {
+                alert('Success: BBPS Fetch API endpoint (/api/bbps/fetch) called successfully!');
+                btn.innerText = originalText;
+                billForm.reset();
+            }, 1000);
+        });
+        const billBtn = billForm.querySelector('button');
+        if(billBtn) billBtn.type = 'submit';
+    }
+
     // FAQ Accordion
     const faqToggles = document.querySelectorAll('.faq-toggle');
 
